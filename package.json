@@ -1,0 +1,16 @@
+{
+  "name": "@mototrack-nx/shared",
+  "version": "0.0.1",
+  "main": "index.js",
+  "type": "module",
+  "types": "index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "rimraf ../../dist/libs/shared",
+    "build": "npm run clean && mkdir -p ../../dist/libs/shared && (tsc -p tsconfig.json --noEmit false || exit 1) && npm run copy-package-json",
+    "copy-package-json": "cp package.json ../../dist/libs/shared/package.json"
+  }
+}
